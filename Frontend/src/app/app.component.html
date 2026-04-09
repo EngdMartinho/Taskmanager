@@ -1,0 +1,26 @@
+<div class="app-container">
+  <div class="top-controls">
+    <button class="theme-toggle" (click)="toggleTheme()">{{ themeService.isDark ? '☀️' : '🌙' }}</button>
+    <div class="language-selector">
+      <button class="language-btn" [class.active]="languageService.currentLanguage === 'pt'" (click)="setLanguage('pt')">PT</button>
+      <button class="language-btn" [class.active]="languageService.currentLanguage === 'en'" (click)="setLanguage('en')">EN</button>
+      <button class="language-btn" [class.active]="languageService.currentLanguage === 'fr'" (click)="setLanguage('fr')">FR</button>
+    </div>
+  </div>
+  <nav class="sidebar">
+    <div class="sidebar-header">
+      <h2>{{ languageService.translate('menu.title') }}</h2>
+    </div>
+    <ul class="sidebar-menu">
+      <li><a routerLink="/tasks" routerLinkActive="active">{{ languageService.translate('menu.tasks') }}</a></li>
+    </ul>
+  </nav>
+  <main class="main-content">
+    <header>
+      <h1>{{ languageService.translate('app.title') }}</h1>
+    </header>
+    <div class="content">
+      <router-outlet></router-outlet>
+    </div>
+  </main>
+</div>

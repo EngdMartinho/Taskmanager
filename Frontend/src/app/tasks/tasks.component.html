@@ -1,0 +1,51 @@
+<div class="card">
+  <h2>{{ languageService.translate('tasks.title') }}</h2>
+  <div class="actions">
+    <button class="btn-primary" routerLink="/tasks/new">{{ languageService.translate('tasks.new') }}</button>
+  </div>
+  <div class="filters">
+    <label>{{ languageService.translate('tasks.search') }}:
+      <input type="text" [(ngModel)]="searchTerm" (input)="filterTasks()" [placeholder]="languageService.translate('tasks.search.placeholder')">
+    </label>
+    <label>{{ languageService.translate('tasks.filter.status') }}:
+      <select [(ngModel)]="statusFilter" (change)="filterTasks()">
+        <option value="">{{ languageService.translate('tasks.filter.all') }}</option>
+        <option value="Pendente">{{ languageService.translate('tasks.filter.pending') }}</option>
+        <option value="Concluída">{{ languageService.translate('tasks.filter.completed') }}</option>
+      </select>
+    </label>
+    <label>{{ languageService.translate('tasks.sort') }}:
+      <select [(ngModel)]="sortBy" (change)="sortTasks()">
+        <option value="date">{{ languageService.translate('tasks.sort.date') }}</option>
+        <option value="title">{{ languageService.translate('tasks.sort.title') }}</option>
+      </select>
+    </label>
+  </div>
+  <div class="task-list">
+    <div *ngFor="let task of filteredTasks" class="task-item">
+      <div class="task-main">
+        <div class="task-content">
+          <h3>{{ task.title }}</h3>
+          <p>{{ task.description }}</p>
+          <span class="status" [ngClass]="{'status-pending': task.status === 'Pendente', 'status-completed': task.status === 'Concluída'}">{{ task.status }}</span>
+        </div>
+        <div class="task-actions">
+          <button class="btn-secondary" routerLink="/tasks/edit/{{ task.id }}">{{ languageService.translate('tasks.edit') }}</button>
+          <button 
+            *ngIf="task.status === 'Pendente'"
+            class="btn-success" 
+            (click)="toggleTaskStatus(task)">
+            Concluir
+          </button>
+          <button class="btn-danger" (click)="deleteTask(task.id)">{{ languageService.translate('tasks.delete') }}</button>
+        </div>
+      </div>
+      <small class="task-date">{{ languageService.translate('tasks.creation.date') }}: {{ task.creationDate | date:'dd/MM/yyyy HH:mm' }}</small>
+      <small *ngIf="task.completedAt" class="task-date task-completed-info">
+        ✅ Concluída em: {{ task.completedAt | date:'dd/MM/yyyy HH:mm' }}
+        <span *ngIf="task.completedBy">por {{ task.completedBy }}</span>
+      </small>
+    </div>
+    <p *ngIf="filteredTasks.length === 0" class="no-tasks">{{ languageService.translate('tasks.no.tasks') }}</p>
+  </div>
+</div>

@@ -1,0 +1,30 @@
+<div class="card">
+  <h2>{{ isEdit ? languageService.translate('task.form.title.edit') : languageService.translate('task.form.title.new') }}</h2>
+  <form (ngSubmit)="saveTask()" #taskForm="ngForm">
+    <div class="form-group">
+      <label for="title">{{ languageService.translate('task.form.title') }} *</label>
+      <input type="text" id="title" name="title" [(ngModel)]="task.title" required #title="ngModel">
+      <div *ngIf="title.invalid && title.touched" class="error">{{ languageService.translate('task.form.title') }} é obrigatório.</div>
+    </div>
+
+    <div class="form-group">
+      <label for="description">{{ languageService.translate('task.form.description') }}</label>
+      <textarea id="description" name="description" [(ngModel)]="task.description" rows="4"></textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="status">{{ languageService.translate('task.form.status') }}</label>
+      <select id="status" name="status" [(ngModel)]="task.status">
+        <option value="Pendente">{{ languageService.translate('status.pending') }}</option>
+        <option value="Concluída">{{ languageService.translate('status.completed') }}</option>
+      </select>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn-success" [disabled]="!taskForm.valid || isLoading">
+        {{ isLoading ? languageService.translate('task.form.saving') : languageService.translate('task.form.save') }}
+      </button>
+      <button type="button" class="btn-secondary" (click)="router.navigate(['/tasks'])" [disabled]="isLoading">{{ languageService.translate('task.form.cancel') }}</button>
+    </div>
+  </form>
+</div>
