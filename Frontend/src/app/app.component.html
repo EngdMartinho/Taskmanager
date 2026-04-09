@@ -7,6 +7,12 @@
       <button class="language-btn" [class.active]="languageService.currentLanguage === 'fr'" (click)="setLanguage('fr')">FR</button>
     </div>
   </div>
+
+  <!-- Botão de documentação no canto inferior esquerdo -->
+  <button class="docs-button" (click)="openDocumentation()" title="{{ languageService.translate('menu.documentation') }}">
+    📚
+  </button>
+
   <nav class="sidebar">
     <div class="sidebar-header">
       <h2>{{ languageService.translate('menu.title') }}</h2>
@@ -22,5 +28,13 @@
     <div class="content">
       <router-outlet></router-outlet>
     </div>
+
+    <!-- Dados de contato na base inferior -->
+    <footer class="contact-footer">
+      <div class="contact-info">
+        <span class="developer-name">Diego Martinho</span>
+        <span class="contact-email">engdmartinho&#64;icloud.com</span>
+      </div>
+    </footer>
   </main>
 </div>

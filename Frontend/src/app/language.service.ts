@@ -16,6 +16,7 @@ export class LanguageService {
       'app.title': 'Gerenciador de Tarefas',
       'menu.title': 'Menu',
       'menu.tasks': 'Lista de Tarefas',
+      'menu.documentation': 'Documentação',
 
       // Tasks
       'tasks.title': 'Lista de Tarefas',
@@ -53,6 +54,7 @@ export class LanguageService {
       'app.title': 'Task Manager',
       'menu.title': 'Menu',
       'menu.tasks': 'Task List',
+      'menu.documentation': 'Documentation',
 
       // Tasks
       'tasks.title': 'Task List',
@@ -90,6 +92,7 @@ export class LanguageService {
       'app.title': 'Gestionnaire de Tâches',
       'menu.title': 'Menu',
       'menu.tasks': 'Liste des Tâches',
+      'menu.documentation': 'Documentation',
 
       // Tasks
       'tasks.title': 'Liste des Tâches',

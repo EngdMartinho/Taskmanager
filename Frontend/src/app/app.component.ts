@@ -25,4 +25,8 @@ export class AppComponent {
   setLanguage(language: Language): void {
     this.languageService.setLanguage(language);
   }
+
+  openDocumentation(): void {
+    window.open('/assets/docs.html', '_blank', 'noopener,noreferrer');
+  }
 }

@@ -118,6 +118,7 @@
   margin-left: 250px;
   display: flex;
   flex-direction: column;
+  min-height: 100vh;
 }
 
 @media (max-width: 768px) {
@@ -162,5 +163,86 @@ header h1 {
 @media (max-width: 768px) {
   .content {
     padding: 10px;
+  }
+}
+
+/* Botão de documentação no canto inferior esquerdo */
+.docs-button {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  background: var(--button-primary-bg);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  font-size: 24px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px var(--shadow-md);
+  transition: all 0.3s ease;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.docs-button:hover {
+  background: var(--button-primary-hover);
+  transform: scale(1.1);
+  box-shadow: 0 6px 16px var(--shadow-lg);
+}
+
+.docs-button:active {
+  transform: scale(0.95);
+}
+
+/* Footer de contato */
+.contact-footer {
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border-color);
+  padding: 15px 20px;
+  margin-top: auto;
+  transition: background-color 0.3s ease;
+}
+
+.contact-info {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.developer-name {
+  font-weight: 600;
+  color: var(--text-primary);
+  font-size: 14px;
+}
+
+.contact-email {
+  color: var(--text-secondary);
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.contact-email:hover {
+  color: var(--button-primary-bg);
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  .contact-info {
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+  }
+
+  .docs-button {
+    width: 50px;
+    height: 50px;
+    font-size: 20px;
+    bottom: 15px;
+    left: 15px;
   }
 }

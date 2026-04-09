@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📚 Gerenciador de Tarefas - Documentação</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #f0f2f5 100%);
+            color: #2c3e50;
+            line-height: 1.6;
+        }
+
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2c3e50;
+            --success-color: #27ae60;
+            --danger-color: #e74c3c;
+            --warning-color: #f39c12;
+            --sidebar-width: 280px;
+            --sidebar-bg: #2d3436;
+            --text-dark: #2c3e50;
+            --text-light: #7f8c8d;
+            --border-color: #ecf0f1;
+            --shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .container-wrapper {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: var(--sidebar-bg);
+            color: #ecf0f1;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            padding: 20px 0;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+        }
+
+        .sidebar-header {
+            padding: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .sidebar-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .sidebar-subtitle {
+            font-size: 12px;
+            color: #bdc3c7;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            margin: 0;
+        }
+
+        .sidebar-menu a {
+            display: block;
+            padding: 12px 20px;
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+
+        .sidebar-menu a:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #ecf0f1;
+            border-left-color: var(--primary-color);
+            padding-left: 25px;
+        }
+
+        .sidebar-menu a.active {
+            background: rgba(52, 152, 219, 0.2);
+            color: var(--primary-color);
+            border-left-color: var(--primary-color);
+            padding-left: 25px;
+            font-weight: 600;
+        }
+
+        /* MAIN CONTENT */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            flex: 1;
+            padding: 40px;
+        }
+
+        .content-section {
+            background: white;
+            border-radius: 10px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            scroll-margin-top: 80px;
+        }
+
+        /* HEADER */
+        .page-header {
+            margin-bottom: 40px;
+        }
+
+        .page-title {
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+        }
+
+        .page-subtitle {
+            font-size: 16px;
+            color: var(--text-light);
+            font-style: italic;
+        }
+
+        /* HEADINGS */
+        h2 {
+            font-size: 32px;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+            margin-top: 0;
+            padding-bottom: 10px;
+            border-bottom: 3px solid var(--primary-color);
+        }
+
+        h3 {
+            font-size: 24px;
+            color: var(--secondary-color);
+            margin-top: 25px;
+            margin-bottom: 15px;
+        }
+
+        h4 {
+            font-size: 18px;
+            color: var(--secondary-color);
+            margin-top: 15px;
+            margin-bottom: 10px;
+        }
+
+        /* TEXT ELEMENTS */
+        p {
+            margin-bottom: 15px;
+            color: var(--text-dark);
+        }
+
+        strong {
+            color: var(--secondary-color);
+            font-weight: 600;
+        }
+
+        a {
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        a:hover {
+            color: #2980b9;
+            text-decoration: underline;
+        }
+
+        /* TABLES */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background: linear-gradient(135deg, var(--primary-color), #2980b9);
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+
+        /* CODE BLOCKS */
+        pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 20px 0;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 13px;
+            line-height: 1.4;
+        }
+
+        code {
+            background: #f5f5f5;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 14px;
+        }
+
+        pre code {
+            background: none;
+            padding: 0;
+            color: inherit;
+        }
+
+        /* LISTS */
+        ul, ol {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        /* BADGES & LABELS */
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-right: 5px;
+            margin-bottom: 5px;
+        }
+
+        .badge-success {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .badge-warning {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .badge-info {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .badge-danger {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        /* CARDS */
+        .card {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-2px);
+        }
+
+        .card-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+        }
+
+        .card-content {
+            color: var(--text-dark);
+            font-size: 14px;
+        }
+
+        /* GRID */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .grid-item {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .grid-item-title {
+            font-weight: 600;
+            color: var(--secondary-color);
+            margin-bottom: 8px;
+        }
+
+        .grid-item-content {
+            color: var(--text-light);
+            font-size: 14px;
+        }
+
+        /* MERMAID DIAGRAM */
+        .mermaid {
+            display: flex;
+            justify-content: center;
+            margin: 30px 0;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        /* BUTTON */
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-secondary {
+            background: var(--text-light);
+        }
+
+        .btn-secondary:hover {
+            background: var(--secondary-color);
+        }
+
+        /* FOOTER */
+        .page-footer {
+            text-align: center;
+            padding: 30px;
+            color: var(--text-light);
+            border-top: 1px solid var(--border-color);
+            margin-top: 50px;
+        }
+
+        /* RESPONSIVE */
+        .toggle-sidebar {
+            display: none;
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: var(--sidebar-bg);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            z-index: 2000;
+        }
+
+        @media (max-width: 768px) {
+            .container-wrapper {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.3s ease;
+            }
+
+            .sidebar.active {
+                max-height: 600px;
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 20px;
+            }
+
+            .content-section {
+                padding: 20px;
+            }
+
+            .page-title {
+                font-size: 32px;
+            }
+
+            h2 {
+                font-size: 24px;
+            }
+
+            .toggle-sidebar {
+                display: block;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* SCROLLBAR */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #2980b9;
+        }
+
+        /* INLINE STATUS */
+        .status-inline {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-complete {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        /* ALERT BOX */
+        .alert {
+            padding: 15px;
+            border-radius: 6px;
+            margin: 20px 0;
+            border-left: 4px solid;
+        }
+
+        .alert-info {
+            background: #e7f3ff;
+            border-color: var(--primary-color);
+            color: #004085;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            border-color: var(--success-color);
+            color: #155724;
+        }
+
+        .alert-warning {
+            background: #fff3cd;
+            border-color: var(--warning-color);
+            color: #856404;
+        }
+
+        .alert-danger {
+            background: #f8d7da;
+            border-color: var(--danger-color);
+            color: #721c24;
+        }
+
+        /* CODE SYNTAX */
+        .hljs {
+            background: #2d2d2d;
+            color: #f8f8f2;
+        }
+    </style>
+</head>
+<body>
+    <button class="toggle-sidebar" onclick="toggleSidebar()">☰ Menu</button>
+
+    <div class="container-wrapper">
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-title">📚 Documentação</div>
+                <div class="sidebar-subtitle">Task Manager v1.0</div>
+            </div>
+            <nav class="sidebar-menu">
+                <li><a href="#visao-geral" onclick="closeSidebar()">👀 Visão Geral</a></li>
+                <li><a href="#funcionalidades" onclick="closeSidebar()">✨ Funcionalidades</a></li>
+                <li><a href="#arquitetura" onclick="closeSidebar()">🏗️ Arquitetura Técnica</a></li>
+                <li><a href="#comecando" onclick="closeSidebar()">🚀 Começando</a></li>
+                <li><a href="#estrutura" onclick="closeSidebar()">📁 Estrutura do Projeto</a></li>
+                <li><a href="#api-rest" onclick="closeSidebar()">📡 API REST</a></li>
+                <li><a href="#configuracao" onclick="closeSidebar()">⚙️ Configuração</a></li>
+                <li><a href="#desenvolvimento" onclick="closeSidebar()">💻 Desenvolvimento</a></li>
+                <li><a href="#testes" onclick="closeSidebar()">🧪 Testes</a></li>
+                <li><a href="#melhorias" onclick="closeSidebar()">🔮 Melhorias Futuras</a></li>
+                <li><a href="#recursos" onclick="closeSidebar()">📚 Recursos</a></li>
+                <li><a href="#suporte" onclick="closeSidebar()">🆘 Suporte</a></li>
+            </nav>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <!-- HEADER -->
+            <div class="content-section page-header">
+                <h1 class="page-title">📚 Gerenciador de Tarefas</h1>
+                <p class="page-subtitle">Uma aplicação web completa para gerenciamento de tarefas, desenvolvida como desafio técnico júnior com boas práticas profissionais.</p>
+            </div>
+
+            <!-- VISÃO GERAL -->
+            <section class="content-section" id="visao-geral">
+                <h2>👀 Visão Geral</h2>
+                <table>
+                    <tr>
+                        <th>Aspecto</th>
+                        <th>Detalhe</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Tipo</strong></td>
+                        <td>Aplicação Web Full Stack</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Nível</strong></td>
+                        <td>Júnior (com boas práticas)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Frontend</strong></td>
+                        <td>Angular 17</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Backend</strong></td>
+                        <td>ASP.NET Core 8</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Status</strong></td>
+                        <td><span class="status-inline status-complete">✅ Pronto para Produção</span></td>
+                    </tr>
+                </table>
+            </section>
+
+            <!-- FUNCIONALIDADES -->
+            <section class="content-section" id="funcionalidades">
+                <h2>✨ Funcionalidades</h2>
+
+                <h3>✅ Funcionalidades Obrigatórias</h3>
+                <div class="grid">
+                    <div class="grid-item">
+                        <div class="grid-item-title">🔄 CRUD Completo</div>
+                        <div class="grid-item-content">Criar, listar, editar e excluir tarefas</div>
+                    </div>
+                    <div class="grid-item">
+                        <div class="grid-item-title">🌐 Integração REST</div>
+                        <div class="grid-item-content">Comunicação front-end/back-end via API</div>
+                    </div>
+                    <div class="grid-item">
+                        <div class="grid-item-title">💾 Persistência de Dados</div>
+                        <div class="grid-item-content">Entity Framework Core com SQL Server/In-Memory</div>
+                    </div>
+                    <div class="grid-item">
+                        <div class="grid-item-title">✔️ Validação de Dados</div>
+                        <div class="grid-item-content">Campos obrigatórios e tipos validados</div>
+                    </div>
+                </div>
+
+                <h3>🎯 Funcionalidades Extras Implementadas</h3>
+                <table>
+                    <tr>
+                        <th>Funcionalidade</th>
+                        <th>Status</th>
+                        <th>Descrição</th>
+                    </tr>
+                    <tr>
+                        <td>Busca em Tempo Real</td>
+                        <td><span class="badge badge-success">✅</span></td>
+                        <td>Filtrar por título e descrição</td>
+                    </tr>
+                    <tr>
+                        <td>Filtros Avançados</td>
+                        <td><span class="badge badge-success">✅</span></td>
+                        <td>Por status (Pendente/Concluída)</td>
+                    </tr>
+                    <tr>
+                        <td>Ordenação Dinâmica</td>
+                        <td><span class="badge badge-success">✅</span></td>
+                        <td>Por data de criação ou título</td>
+                    </tr>
+                    <tr>
+                        <td>Tema Escuro/Claro</td>
+                        <td><span class="badge badge-success">✅</span></td>
+                        <td>Toggle com persistência local</td>
+                    </tr>
+                    <tr>
+                        <td>Design Responsivo</td>
+                        <td><span class="badge badge-success">✅</span></td>
+                        <td>Otimizado para mobile, tablet e desktop</td>
+                    </tr>
+                    <tr>
+                        <td>Feedback Visual</td>
+                        <td><span class="badge badge-success">✅</span></td>
+                        <td>Loading states e mensagens de ação</td>
+                    </tr>
+                    <tr>
+                        <td>Logs Estruturados</td>
+                        <td><span class="badge badge-success">✅</span></td>
+                        <td>Monitoramento com ILogger</td>
+                    </tr>
+                    <tr>
+                        <td>Documentação API</td>
+                        <td><span class="badge badge-success">✅</span></td>
+                        <td>Swagger/OpenAPI integrado</td>
+                    </tr>
+                    <tr>
+                        <td>Suporte a Idiomas</td>
+                        <td><span class="badge badge-success">✅</span></td>
+                        <td>PT-BR, EN, FR</td>
+                    </tr>
+                </table>
+            </section>
+
+            <!-- ARQUITETURA -->
+            <section class="content-section" id="arquitetura">
+                <h2>🏗️ Arquitetura Técnica</h2>
+
+                <h3>🛠️ Stack Tecnológico</h3>
+                <div class="alert alert-info">
+                    <strong>Frontend:</strong> Angular 17 (Standalone Components), TypeScript 5, RxJS 7, CSS com variáveis de tema
+                </div>
+                <div class="alert alert-info">
+                    <strong>Backend:</strong> ASP.NET Core 8, C# 11, Entity Framework Core
+                </div>
+                <div class="alert alert-info">
+                    <strong>Banco de Dados:</strong> SQL Server / LocalDB (In-Memory para desenvolvimento)
+                </div>
+
+                <h3>Diagrama de Arquitetura</h3>
+                <div class="mermaid">
+                    graph TB
+                    subgraph Cliente["🖥️ Cliente - Angular"]
+                        direction TB
+                        Componentes["Componentes<br/>TasksComponent<br/>TaskFormComponent"]
+                        Services["Services<br/>TaskService<br/>ThemeService<br/>LanguageService"]
+                        Models["Models<br/>Task Interface"]
+                        Styling["Styling<br/>CSS com Temas"]
+                    end
+
+                    subgraph Backend["⚙️ Backend - ASP.NET Core"]
+                        direction TB
+                        Controllers["Controllers<br/>TasksController"]
+                        Models_B["Models<br/>Task Model"]
+                        Services_B["Services<br/>Validação<br/>Logging"]
+                    end
+
+                    subgraph Database["💾 Banco de Dados"]
+                        direction TB
+                        DB["SQL Server<br/>Tasks Table"]
+                    end
+
+                    Cliente -->|HTTP/REST| Backend
+                    Backend -->|DataAnnotations<br/>ILogger| Services_B
+                    Backend -->|EF Core| Database
+                </div>
+
+                <h3>Fluxo de Requisição</h3>
+                <div class="mermaid">
+                    sequenceDiagram
+                    participant Browser as 🌐 Browser
+                    participant Angular as 🔧 Angular App
+                    participant HTTP as 📡 HttpClient
+                    participant API as 🌐 API Backend
+                    participant DB as 💾 Database
+
+                    Browser->>Angular: Acessa http://localhost:4200
+                    Angular->>Angular: Carrega AppComponent
+                    Angular->>Angular: Carrega TasksComponent
+                    Angular->>HTTP: Solicita GET /api/tasks
+                    HTTP->>API: Envia requisição
+                    API->>DB: Consulta tarefas
+                    DB->>API: Retorna dados
+                    API->>HTTP: Retorna JSON (200 OK)
+                    HTTP->>Angular: Recebe resposta
+                    Angular->>Browser: Renderiza lista
+                </div>
+            </section>
+
+            <!-- COMEÇANDO -->
+            <section class="content-section" id="comecando">
+                <h2>🚀 Começando</h2>
+
+                <h3>📋 Pré-requisitos</h3>
+                <table>
+                    <tr>
+                        <th>Software</th>
+                        <th>Versão</th>
+                        <th>Download</th>
+                    </tr>
+                    <tr>
+                        <td>.NET SDK</td>
+                        <td>8.0 ou superior</td>
+                        <td><a href="https://dotnet.microsoft.com" target="_blank">Download .NET</a></td>
+                    </tr>
+                    <tr>
+                        <td>Node.js</td>
+                        <td>18.0 ou superior</td>
+                        <td><a href="https://nodejs.org" target="_blank">Download Node.js</a></td>
+                    </tr>
+                    <tr>
+                        <td>npm</td>
+                        <td>9.0 ou superior</td>
+                        <td>Incluído no Node.js</td>
+                    </tr>
+                    <tr>
+                        <td>Git</td>
+                        <td>Qualquer versão</td>
+                        <td><a href="https://git-scm.com" target="_blank">Download Git</a></td>
+                    </tr>
+                </table>
+
+                <h3>🚀 Quickstart (5 minutos)</h3>
+
+                <h4>1️⃣ Clonar o Repositório</h4>
+                <pre><code>git clone &lt;seu-repositorio&gt;
+cd TaskManager</code></pre>
+
+                <h4>2️⃣ Iniciar o Backend</h4>
+                <pre><code>cd Backend
+dotnet restore
+dotnet build
+dotnet run</code></pre>
+                <div class="alert alert-success">
+                    ✅ API em: <strong>http://localhost:5000</strong><br>
+                    📖 Swagger em: <strong>http://localhost:5000/swagger</strong>
+                </div>
+
+                <h4>3️⃣ Iniciar o Frontend</h4>
+                <pre><code>cd ../Frontend
+npm install
+npm start</code></pre>
+                <div class="alert alert-success">
+                    ✅ Aplicação em: <strong>http://localhost:4200</strong>
+                </div>
+
+                <h4>4️⃣ Abrir no Navegador</h4>
+                <p>Acesse: <strong><a href="http://localhost:4200" target="_blank">http://localhost:4200</a></strong></p>
+            </section>
+
+            <!-- ESTRUTURA DO PROJETO -->
+            <section class="content-section" id="estrutura">
+                <h2>📁 Estrutura do Projeto</h2>
+
+                <h3>Visão Geral</h3>
+                <pre><code>TaskManager/
+├── 📂 Backend/
+│   ├── 📂 Controllers/
+│   │   └── TasksController.cs          # Endpoints REST
+│   ├── 📂 Models/
+│   │   └── Task.cs                     # Entidade com validações
+│   ├── 📂 Data/
+│   │   └── TaskContext.cs              # DbContext
+│   ├── 📄 Program.cs                   # Configuração
+│   ├── 📄 appsettings.json
+│   └── 📄 TaskManagerApi.csproj
+│
+├── 📂 Frontend/
+│   ├── 📂 src/app/
+│   │   ├── 📂 tasks/
+│   │   │   ├── tasks.component.ts
+│   │   │   ├── tasks.component.html
+│   │   │   └── tasks.component.css
+│   │   ├── 📂 task-form/
+│   │   │   ├── task-form.component.ts
+│   │   │   └── task-form.component.html
+│   │   ├── 📂 services/
+│   │   │   ├── task.service.ts
+│   │   │   ├── theme.service.ts
+│   │   │   └── language.service.ts
+│   │   ├── 📄 styles.css
+│   │   └── 📄 main.ts
+│   └── 📄 package.json
+│
+└── 📄 README.md</code></pre>
+
+                <h3>🔑 Arquivos Essenciais</h3>
+
+                <h4>Backend</h4>
+                <table>
+                    <tr>
+                        <th>Arquivo</th>
+                        <th>Responsabilidade</th>
+                    </tr>
+                    <tr>
+                        <td><code>TasksController.cs</code></td>
+                        <td>Define endpoints REST (GET, POST, PUT, DELETE)</td>
+                    </tr>
+                    <tr>
+                        <td><code>Task.cs</code></td>
+                        <td>Modelo com DataAnnotations para validação</td>
+                    </tr>
+                    <tr>
+                        <td><code>TaskContext.cs</code></td>
+                        <td>DbContext para operações com banco</td>
+                    </tr>
+                    <tr>
+                        <td><code>Program.cs</code></td>
+                        <td>Configuração: DI, middleware, CORS, Swagger</td>
+                    </tr>
+                </table>
+
+                <h4>Frontend</h4>
+                <table>
+                    <tr>
+                        <th>Arquivo</th>
+                        <th>Responsabilidade</th>
+                    </tr>
+                    <tr>
+                        <td><code>tasks.component.ts</code></td>
+                        <td>Ligação com serviço, filtros, busca</td>
+                    </tr>
+                    <tr>
+                        <td><code>task-form.component.ts</code></td>
+                        <td>Criar/editar tarefas</td>
+                    </tr>
+                    <tr>
+                        <td><code>task.service.ts</code></td>
+                        <td>Chamadas HTTP para API</td>
+                    </tr>
+                    <tr>
+                        <td><code>theme.service.ts</code></td>
+                        <td>Gerencia tema claro/escuro</td>
+                    </tr>
+                    <tr>
+                        <td><code>language.service.ts</code></td>
+                        <td>Suporte a múltiplos idiomas</td>
+                    </tr>
+                </table>
+            </section>
+
+            <!-- API REST -->
+            <section class="content-section" id="api-rest">
+                <h2>📡 API REST</h2>
+
+                <h3>Base URL</h3>
+                <pre><code>http://localhost:5000/api/tasks</code></pre>
+
+                <h3>Endpoints</h3>
+
+                <h4>1. GET - Listar Todas as Tarefas</h4>
+                <pre><code>GET /api/tasks</code></pre>
+
+                <h4>2. GET - Obter Tarefa por ID</h4>
+                <pre><code>GET /api/tasks/{id}</code></pre>
+
+                <h4>3. POST - Criar Nova Tarefa</h4>
+                <pre><code>POST /api/tasks
+Content-Type: application/json
+
+{
+  "title": "Nova tarefa",
+  "description": "Descrição detalhada",
+  "status": "Pendente"
+}</code></pre>
+
+                <h4>4. PUT - Atualizar Tarefa</h4>
+                <pre><code>PUT /api/tasks/{id}
+Content-Type: application/json
+
+{
+  "id": 1,
+  "title": "Tarefa atualizada",
+  "description": "Descrição nova",
+  "status": "Concluída"
+}</code></pre>
+
+                <h4>5. DELETE - Excluir Tarefa</h4>
+                <pre><code>DELETE /api/tasks/{id}</code></pre>
+
+                <h3>Códigos HTTP</h3>
+                <table>
+                    <tr>
+                        <th>Código</th>
+                        <th>Descrição</th>
+                        <th>Solução</th>
+                    </tr>
+                    <tr>
+                        <td><strong>200</strong></td>
+                        <td>OK - Requisição bem-sucedida</td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td><strong>201</strong></td>
+                        <td>Created - Recurso criado</td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td><strong>204</strong></td>
+                        <td>No Content - Sucesso sem retorno</td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td><strong>400</strong></td>
+                        <td>Bad Request - Dados inválidos</td>
+                        <td>Valide os dados enviados</td>
+                    </tr>
+                    <tr>
+                        <td><strong>404</strong></td>
+                        <td>Not Found - Recurso não existe</td>
+                        <td>Verifique o ID da tarefa</td>
+                    </tr>
+                    <tr>
+                        <td><strong>500</strong></td>
+                        <td>Server Error - Erro interno</td>
+                        <td>Verifique os logs do servidor</td>
+                    </tr>
+                </table>
+
+                <h3>🧪 Testando a API</h3>
+
+                <h4>Com cURL</h4>
+                <pre><code># Listar tarefas
+curl http://localhost:5000/api/tasks
+
+# Criar tarefa
+curl -X POST http://localhost:5000/api/tasks \
+  -H "Content-Type: application/json" \
+  -d '{"title":"Teste","description":"API","status":"Pendente"}'</code></pre>
+
+                <h4>Com Swagger UI</h4>
+                <p>Acesse: <strong><a href="http://localhost:5000/swagger" target="_blank">http://localhost:5000/swagger</a></strong></p>
+            </section>
+
+            <!-- CONFIGURAÇÃO -->
+            <section class="content-section" id="configuracao">
+                <h2>⚙️ Configuração</h2>
+
+                <h3>appsettings.json</h3>
+                <pre><code>{
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  },
+  "ConnectionStrings": {
+    "DefaultConnection": "Server=(localdb)\\mssqllocaldb;Database=TaskManagerDb;Trusted_Connection=True;"
+  },
+  "AllowedHosts": "*"
+}</code></pre>
+
+                <h3>Opções de Banco de Dados</h3>
+
+                <h4>SQL Server (Produção)</h4>
+                <pre><code>"ConnectionStrings": {
+  "DefaultConnection": "Server=YOUR_SERVER;Database=TaskManagerDb;User Id=SA;Password=YOUR_PASSWORD;"
+}</code></pre>
+
+                <h4>In-Memory (Desenvolvimento)</h4>
+                <pre><code>// No Program.cs
+services.AddDbContext&lt;TaskContext&gt;(options =&gt;
+    options.UseInMemoryDatabase("TaskManagerDb")
+);</code></pre>
+
+                <h3>🎨 Temas</h3>
+                <table>
+                    <tr>
+                        <th>Tema</th>
+                        <th>Classificação</th>
+                        <th>Cores Principais</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Claro</strong></td>
+                        <td>Light Mode</td>
+                        <td>Branco, Cinza, Azul</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Escuro</strong></td>
+                        <td>Dark Mode</td>
+                        <td>Preto, Cinza Escuro, Azul Claro</td>
+                    </tr>
+                </table>
+
+                <h3>🌐 Suporte a Idiomas</h3>
+                <ul>
+                    <li>🇧🇷 <strong>Português (PT-BR)</strong></li>
+                    <li>🇬🇧 <strong>English (EN)</strong></li>
+                    <li>🇫🇷 <strong>Français (FR)</strong></li>
+                </ul>
+            </section>
+
+            <!-- DESENVOLVIMENTO -->
+            <section class="content-section" id="desenvolvimento">
+                <h2>💻 Guia de Desenvolvimento</h2>
+
+                <h3>🧠 Fluxos Principais</h3>
+
+                <h4>1️⃣ Carregamento Inicial</h4>
+                <div class="mermaid">
+                    graph LR
+                    A["Browser<br/>http://localhost:4200"] -->|Carrega| B["AppComponent"]
+                    B -->|Carrega| C["TasksComponent"]
+                    C -->|HTTP GET| D["TaskService.getTasks()"]
+                    D -->|/api/tasks| E["Backend"]
+                    E -->|JSON| D
+                    D -->|Observable| C
+                    C -->|Renderiza| A
+                </div>
+
+                <h4>2️⃣ Criar Nova Tarefa</h4>
+                <div class="mermaid">
+                    graph LR
+                    A["User<br/>Clica Novo"] -->|Navega| B["TaskFormComponent"]
+                    B -->|Preenche| C["Formulário"]
+                    C -->|POST| D["TaskService.createTask()"]
+                    D -->|/api/tasks| E["Backend"]
+                    E -->|Valida| F["Salva no BD"]
+                    F -->|201 Created| D
+                    D -->|Redirecionado| G["TasksComponent"]
+                </div>
+
+                <h3>💻 Desenvolvimento Local</h3>
+
+                <h4>Modo Watch (Recarregar automático)</h4>
+                <pre><code># Frontend
+cd Frontend
+npm start  # Já ativa modo watch
+
+# Backend
+cd Backend
+dotnet watch run  # Recompila em alterações</code></pre>
+
+                <h3>📝 Convenções de Código</h3>
+
+                <h4>TypeScript/Angular</h4>
+                <pre><code>// ✅ Bom - Interface
+export interface Task {
+  id: number;
+  title: string;
+  description: string;
+  status: TaskStatus;
+  creationDate: Date;
+}
+
+// ✅ Bom - Service
+@Injectable({ providedIn: 'root' })
+export class TaskService {
+  constructor(private http: HttpClient) {}
+  
+  getTasks(): Observable&lt;Task[]&gt; {
+    return this.http.get&lt;Task[]&gt;('/api/tasks');
+  }
+}</code></pre>
+
+                <h4>C# / ASP.NET Core</h4>
+                <pre><code>// ✅ Bom - Modelo
+public class Task
+{
+    public int Id { get; set; }
+    
+    [Required(ErrorMessage = "Título é obrigatório")]
+    [StringLength(100)]
+    public string Title { get; set; }
+}
+
+// ✅ Bom - Controller
+[ApiController]
+[Route("api/[controller]")]
+public class TasksController : ControllerBase
+{
+    [HttpGet]
+    public async Task&lt;ActionResult&lt;IEnumerable&lt;Task&gt;&gt;&gt; GetTasks()
+    {
+        return await _context.Tasks.ToListAsync();
+    }
+}</code></pre>
+
+                <h3>🐛 Debugging Comum</h3>
+
+                <div class="alert alert-warning">
+                    <strong>Backend retorna 404</strong><br>
+                    ✓ Verifique se API está rodando (porta 5000)<br>
+                    ✓ Confirme URL no request<br>
+                    ✓ Veja logs do terminal do backend
+                </div>
+
+                <div class="alert alert-warning">
+                    <strong>Frontend não carrega</strong><br>
+                    ✓ Verifique console do navegador (F12)<br>
+                    ✓ Confirme se Angular está rodando (porta 4200)<br>
+                    ✓ Teste a API diretamente: http://localhost:5000/api/tasks
+                </div>
+
+                <div class="alert alert-warning">
+                    <strong>CORS Error</strong><br>
+                    ✓ Backend deve ter CORS ativo no Program.cs<br>
+                    ✓ Confirme origem http://localhost:4200
+                </div>
+            </section>
+
+            <!-- TESTES -->
+            <section class="content-section" id="testes">
+                <h2>🧪 Testes Unitários</h2>
+
+                <h3>📋 Cobertura de Testes</h3>
+                <table>
+                    <tr>
+                        <th>Arquivo</th>
+                        <th>Tipo</th>
+                        <th>Cobertura</th>
+                    </tr>
+                    <tr>
+                        <td><code>task.service.spec.ts</code></td>
+                        <td>Service</td>
+                        <td><span class="badge badge-success">✅ Completo</span></td>
+                    </tr>
+                    <tr>
+                        <td><code>theme.service.spec.ts</code></td>
+                        <td>Service</td>
+                        <td><span class="badge badge-success">✅ Completo</span></td>
+                    </tr>
+                    <tr>
+                        <td><code>language.service.spec.ts</code></td>
+                        <td>Service</td>
+                        <td><span class="badge badge-success">✅ Completo</span></td>
+                    </tr>
+                    <tr>
+                        <td><code>tasks.component.spec.ts</code></td>
+                        <td>Component</td>
+                        <td><span class="badge badge-success">✅ Completo</span></td>
+                    </tr>
+                    <tr>
+                        <td><code>task-form.component.spec.ts</code></td>
+                        <td>Component</td>
+                        <td><span class="badge badge-success">✅ Completo</span></td>
+                    </tr>
+                </table>
+
+                <h3>🚀 Executar Testes</h3>
+
+                <h4>Frontend</h4>
+                <pre><code>cd Frontend
+npm test                 # Testes em modo watch
+ng test --watch=false   # Testes em uma única execução
+ng test --code-coverage # Gera relatório de cobertura</code></pre>
+
+                <h3>📊 Testes por Suite</h3>
+
+                <h4>task.service.spec.ts (15+ testes)</h4>
+                <div class="grid">
+                    <div class="grid-item">
+                        <div class="grid-item-title">getTasks()</div>
+                        <div class="grid-item-content">✅ Listar todas<br/>✅ Array vazio<br/>✅ Erro 500</div>
+                    </div>
+                    <div class="grid-item">
+                        <div class="grid-item-title">getTask(id)</div>
+                        <div class="grid-item-content">✅ Por ID<br/>✅ Erro 404</div>
+                    </div>
+                    <div class="grid-item">
+                        <div class="grid-item-title">createTask()</div>
+                        <div class="grid-item-content">✅ Com dados válidos<br/>✅ Erro 400</div>
+                    </div>
+                    <div class="grid-item">
+                        <div class="grid-item-title">updateTask()</div>
+                        <div class="grid-item-content">✅ Atualizar<br/>✅ Erro 404</div>
+                    </div>
+                    <div class="grid-item">
+                        <div class="grid-item-title">deleteTask()</div>
+                        <div class="grid-item-content">✅ Deletar<br/>✅ Erro 404</div>
+                    </div>
+                </div>
+
+                <h4>theme.service.spec.ts (10+ testes)</h4>
+                <ul>
+                    <li><strong>toggleTheme()</strong> - Alterna tema claro/escuro</li>
+                    <li><strong>setTheme()</strong> - Define tema específico</li>
+                    <li><strong>loadTheme/saveTheme()</strong> - Persistência em localStorage</li>
+                    <li><strong>isDarkMode()</strong> - Verifica tema ativo</li>
+                </ul>
+
+                <h4>language.service.spec.ts (12+ testes)</h4>
+                <ul>
+                    <li><strong>setLanguage()</strong> - Alterna PT, EN, FR</li>
+                    <li><strong>getCurrentLanguage()</strong> - Retorna idioma ativo</li>
+                    <li><strong>translate()</strong> - Suporta chaves aninhadas</li>
+                    <li><strong>getAvailableLanguages()</strong> - Lista idiomas</li>
+                </ul>
+
+                <h4>tasks.component.spec.ts (12+ testes)</h4>
+                <ul>
+                    <li><strong>ngOnInit</strong> - Carrega tarefas ao inicializar</li>
+                    <li><strong>filterTasks()</strong> - Busca case-insensitive</li>
+                    <li><strong>filterByStatus()</strong> - Filtra por status</li>
+                    <li><strong>sortTasks()</strong> - Ordena por data/título</li>
+                    <li><strong>deleteTask()</strong> - Remove com sucesso</li>
+                </ul>
+
+                <h4>task-form.component.spec.ts (15+ testes)</h4>
+                <ul>
+                    <li><strong>Criação</strong> - Formulário vazio, validação, sucesso</li>
+                    <li><strong>Edição</strong> - Carrega e atualiza tarefa</li>
+                    <li><strong>Validação</strong> - Campos obrigatórios, limites</li>
+                    <li><strong>Navegação</strong> - Roteamento após ações</li>
+                </ul>
+
+                <h3>💡 Boas Práticas</h3>
+                <div class="alert alert-info">
+                    <strong>Mocking</strong> - Uso de jasmine.SpyObj para services<br>
+                    <strong>HttpClientTestingModule</strong> - Testa requisições HTTP<br>
+                    <strong>Arrange-Act-Assert</strong> - Padrão claro em cada teste<br>
+                    <strong>Isolamento</strong> - Cada teste é independente com beforeEach
+                </div>
+
+                <h3>📈 Cobertura Esperada</h3>
+                <table>
+                    <tr>
+                        <th>Métrica</th>
+                        <th>Cobertura</th>
+                    </tr>
+                    <tr>
+                        <td>Statements</td>
+                        <td>75-85%</td>
+                    </tr>
+                    <tr>
+                        <td>Branches</td>
+                        <td>70-80%</td>
+                    </tr>
+                    <tr>
+                        <td>Functions</td>
+                        <td>75-85%</td>
+                    </tr>
+                    <tr>
+                        <td>Lines</td>
+                        <td>75-85%</td>
+                    </tr>
+                </table>
+
+                <h3>🔍 Comandos Úteis</h3>
+                <pre><code># Testar um arquivo específico
+ng test --include='**/task.service.spec.ts'
+
+# Testar com padrão
+ng test --include='**/*.service.spec.ts'
+
+# Debug no navegador (Chrome)
+ng test --browsers=Chrome --watch=true
+
+# Gerar e abrir relatório de cobertura
+ng test --code-coverage
+open coverage/index.html</code></pre>
+
+            </section>
+
+            <!-- MELHORIAS FUTURAS -->
+            <section class="content-section" id="melhorias">
+                <h2>🔮 Melhorias Futuras</h2>
+
+                <h3>🔐 Segurança</h3>
+                <ul>
+                    <li>[ ] Autenticação JWT</li>
+                    <li>[ ] Refresh tokens</li>
+                    <li>[ ] Rate limiting</li>
+                    <li>[ ] Proteção CSRF</li>
+                </ul>
+
+                <h3>🧪 Testes</h3>
+                <ul>
+                    <li>[ ] Testes unitários (xUnit)</li>
+                    <li>[ ] Testes E2E (Cypress)</li>
+                    <li>[ ] Testes de integração</li>
+                    <li>[ ] Cobertura 80%+</li>
+                </ul>
+
+                <h3>📦 Deployment</h3>
+                <ul>
+                    <li>[ ] Docker container</li>
+                    <li>[ ] Docker Compose</li>
+                    <li>[ ] CI/CD (GitHub Actions)</li>
+                    <li>[ ] Azure DevOps</li>
+                </ul>
+
+                <h3>✨ Features</h3>
+                <ul>
+                    <li>[ ] Notificações push</li>
+                    <li>[ ] Exportar dados (CSV/PDF)</li>
+                    <li>[ ] Categorias de tarefas</li>
+                    <li>[ ] Atribuição de tarefas</li>
+                    <li>[ ] Comentários e anexos</li>
+                    <li>[ ] Histórico de alterações</li>
+                </ul>
+
+                <h3>⚡ Performance</h3>
+                <ul>
+                    <li>[ ] Paginação</li>
+                    <li>[ ] Virtualization</li>
+                    <li>[ ] Cache (Redis)</li>
+                    <li>[ ] CDN para assets</li>
+                </ul>
+            </section>
+
+            <!-- RECURSOS -->
+            <section class="content-section" id="recursos">
+                <h2>📚 Recursos Adicionais</h2>
+
+                <h3>Documentação Oficial</h3>
+                <ul>
+                    <li><a href="https://angular.io/docs" target="_blank">Angular 17 Docs</a></li>
+                    <li><a href="https://learn.microsoft.com/aspnet/core" target="_blank">ASP.NET Core Docs</a></li>
+                    <li><a href="https://learn.microsoft.com/ef/core" target="_blank">Entity Framework Core</a></li>
+                    <li><a href="https://restfulapi.net" target="_blank">REST API Design</a></li>
+                </ul>
+
+                <h3>Ferramentas Úteis</h3>
+                <table>
+                    <tr>
+                        <th>Ferramenta</th>
+                        <th>Uso</th>
+                        <th>Link</th>
+                    </tr>
+                    <tr>
+                        <td>Postman</td>
+                        <td>Testar API</td>
+                        <td><a href="https://www.postman.com" target="_blank">postman.com</a></td>
+                    </tr>
+                    <tr>
+                        <td>VS Code</td>
+                        <td>Editor</td>
+                        <td><a href="https://code.visualstudio.com" target="_blank">code.visualstudio.com</a></td>
+                    </tr>
+                    <tr>
+                        <td>Visual Studio</td>
+                        <td>IDE completa</td>
+                        <td><a href="https://visualstudio.microsoft.com" target="_blank">visualstudio.microsoft.com</a></td>
+                    </tr>
+                    <tr>
+                        <td>Thunder Client</td>
+                        <td>Teste API leve</td>
+                        <td><a href="https://www.thunderclient.io" target="_blank">thunderclient.io</a></td>
+                    </tr>
+                </table>
+            </section>
+
+            <!-- SUPORTE -->
+            <section class="content-section" id="suporte">
+                <h2>🆘 Suporte</h2>
+
+                <h3>❓ Solução de Problemas</h3>
+
+                <div class="card">
+                    <div class="card-title">P: Aplicação não inicia</div>
+                    <div class="card-content">
+                        <strong>R:</strong><br>
+                        1. Verifique versões: <code>dotnet --version</code> e <code>node --version</code><br>
+                        2. Instale dependências: <code>npm install</code> e <code>dotnet restore</code><br>
+                        3. Verifique portas: 5000 (backend) e 4200 (frontend)
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">P: Erro de conexão com BD</div>
+                    <div class="card-content">
+                        <strong>R:</strong><br>
+                        1. Verifique SQL Server está rodando<br>
+                        2. Confirme connection string em <code>appsettings.json</code><br>
+                        3. Execute migrations: <code>dotnet ef database update</code>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">P: CORS error no navegador</div>
+                    <div class="card-content">
+                        <strong>R:</strong><br>
+                        1. Confirme CORS está ativo no <code>Program.cs</code><br>
+                        2. Verifique origem da requisição<br>
+                        3. Teste com Postman (não tem CORS)
+                    </div>
+                </div>
+
+                <h3>📧 Contato</h3>
+                <p>Para dúvidas ou sugestões:</p>
+                <ul>
+                    <li>📝 <a href="#">Abra uma Issue</a></li>
+                    <li>💬 Discussões</li>
+                    <li>📧 Email</li>
+                </ul>
+
+                <h3>🤝 Contribuindo</h3>
+                <p>Contribuições são bem-vindas! Por favor:</p>
+                <ol>
+                    <li>Fork o projeto</li>
+                    <li>Crie uma branch (<code>git checkout -b feature/xyz</code>)</li>
+                    <li>Commit suas mudanças (<code>git commit -m 'Add feature'</code>)</li>
+                    <li>Push para branch (<code>git push origin feature/xyz</code>)</li>
+                    <li>Abra um Pull Request</li>
+                </ol>
+            </section>
+
+            <!-- STATUS -->
+            <section class="content-section">
+                <h2>📊 Status do Projeto</h2>
+                <table>
+                    <tr>
+                        <th>Aspecto</th>
+                        <th>Status</th>
+                    </tr>
+                    <tr>
+                        <td>Backend CRUD</td>
+                        <td><span class="badge badge-success">✅ Completo</span></td>
+                    </tr>
+                    <tr>
+                        <td>Frontend Componentes</td>
+                        <td><span class="badge badge-success">✅ Completo</span></td>
+                    </tr>
+                    <tr>
+                        <td>API REST</td>
+                        <td><span class="badge badge-success">✅ Completo</span></td>
+                    </tr>
+                    <tr>
+                        <td>Validações</td>
+                        <td><span class="badge badge-success">✅ Completo</span></td>
+                    </tr>
+                    <tr>
+                        <td>Testes</td>
+                        <td><span class="badge badge-warning">⏳ Em desenvolvimento</span></td>
+                    </tr>
+                    <tr>
+                        <td>Documentação</td>
+                        <td><span class="badge badge-success">✅ Completa</span></td>
+                    </tr>
+                    <tr>
+                        <td>Deployment</td>
+                        <td><span class="badge badge-warning">⏳ Planejado</span></td>
+                    </tr>
+                </table>
+            </section>
+
+            <!-- FOOTER -->
+            <div class="page-footer">
+                <p>👨‍💻 <strong>Desenvolvido como desafio técnico</strong></p>
+                <p>Demonstrando conhecimentos em: Full Stack Web Development • Padrões de Design • Boas Práticas • Documentação Profissional • UX/UI Modern</p>
+                <p style="margin-top: 20px; font-size: 14px;">Made with ❤️ | Last Updated: April 8, 2026</p>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Initialize Mermaid
+        mermaid.initialize({ startOnLoad: true, theme: 'default' });
+
+        // Sidebar toggle for mobile
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('active');
+        }
+
+        function closeSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            if (window.innerWidth <= 768) {
+                sidebar.classList.remove('active');
+            }
+        }
+
+        // Update active menu item based on scroll position
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('.content-section[id]');
+            const menuItems = document.querySelectorAll('.sidebar-menu a');
+
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            menuItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('href') === '#' + current) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
